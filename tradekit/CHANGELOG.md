@@ -5,6 +5,7 @@
 - Optional per-element control: `data-tk-reveal="fade|up|down|left|right|scale|soft"`, `data-tk-delay`, `data-tk-stagger`; `window.TKMotion.refresh()` after route changes.
 - Count-aware layouts: services cards, how-it-works steps and `tk-grid tk-grid--auto` arrange themselves for 2 to 9 items (e.g. 5 = 3+2, 6 = 3+3, 7 = 4+3, 8 = 4+4) at desktop, mid, tablet and mobile widths, using `:has()`. The 4-item default is unchanged. Adds about 20 KB to the minified file.
 - Layout options (original design, new column choices): `.tk-home-services__grid--3` / `--2`, `.tk-home-how__list--3` / `--2`, and generic `.tk-grid--2/--3/--4`.
+- Shared page rules lifted from the About, Contact, Service and Area pages (FAQ block, shared eyebrow/hero/icon rules, 40 rules). Page files shrink by 1.4 to 6.5 KB each. Computed styles were identical before and after at 1440, 1100, 800 and 390 px. Page-scoped overrides (`.tk-service-page`, `.tk-area-page`) were left in the page files on purpose because they depend on order.
 - New tokens: `--tk-border-light`, `--fs-body-sm`.
 
 ## 0.1.4 (delivery only, no style change)
