@@ -1,4 +1,4 @@
-/* TradeKit 0.1.2 | neutral defaults, override the --tk-accent* tokens per client | https://github.com/DyekLearnstoCode/GHL_CDN/tree/main/tradekit */
+/* TradeKit 0.2.0 | neutral defaults, override the --tk-accent* tokens per client | https://github.com/DyekLearnstoCode/GHL_CDN/tree/main/tradekit */
 .tk-service-page {
     background: var(--tk-warm-white, #F4F2ED);
     color: var(--tk-ink, #151719);
@@ -1557,6 +1557,7 @@
     --tk-text: #3E4346;
     --tk-muted: #6D7275;
     --tk-muted-light: #B8BCBE;
+    --tk-border-light: var(--tk-stone);
 
     /* Brand accent: NEUTRAL DEFAULTS. Every client site must override these in a :root rule placed after this stylesheet. */
     --tk-accent: #3B4A5A;
@@ -1730,6 +1731,9 @@ textarea:focus-visible {
 
     --fs-small:
         clamp(.8rem,.77rem + .12vw,.9rem);
+
+    --fs-body-sm:
+        .95rem;
 
     --fs-body:
         clamp(.96rem,.92rem + .18vw,1.075rem);
@@ -4044,157 +4048,61 @@ p.site-body-sm {
     outline-color: var(--tk-accent-text);
 }
 
-:root {
-    --motion-ease: cubic-bezier(.22,1,.36,1);
-    --motion-duration: .85s;
-    --motion-duration-slow: 1s;
-}
-
-.wow,
-.wow.animated {
-    visibility: visible;
-}
-
-.wow.fx-fade-up {
-    animation-name: fxFadeUp;
-    animation-duration: var(--motion-duration);
-    animation-fill-mode: both;
-    animation-timing-function: var(--motion-ease);
-}
-
-@keyframes fxFadeUp {
-    from { opacity: 0; transform: translate3d(0,30px,0); }
-    to   { opacity: 1; transform: translate3d(0,0,0); }
-}
-
-.wow.fx-fade-down {
-    animation-name: fxFadeDown;
-    animation-duration: var(--motion-duration);
-    animation-fill-mode: both;
-    animation-timing-function: var(--motion-ease);
-}
-
-@keyframes fxFadeDown {
-    from { opacity: 0; transform: translate3d(0,-28px,0); }
-    to   { opacity: 1; transform: translate3d(0,0,0); }
-}
-
-.wow.fx-fade-left {
-    animation-name: fxFadeLeft;
-    animation-duration: .9s;
-    animation-fill-mode: both;
-    animation-timing-function: var(--motion-ease);
-}
-
-@keyframes fxFadeLeft {
-    from { opacity: 0; transform: translate3d(-34px,0,0); }
-    to   { opacity: 1; transform: translate3d(0,0,0); }
-}
-
-.wow.fx-fade-right {
-    animation-name: fxFadeRight;
-    animation-duration: .9s;
-    animation-fill-mode: both;
-    animation-timing-function: var(--motion-ease);
-}
-
-@keyframes fxFadeRight {
-    from { opacity: 0; transform: translate3d(34px,0,0); }
-    to   { opacity: 1; transform: translate3d(0,0,0); }
-}
-
-.wow.fx-fade {
-    animation-name: fxFade;
-    animation-duration: .8s;
-    animation-fill-mode: both;
-    animation-timing-function: var(--motion-ease);
-}
-
-@keyframes fxFade {
-    from { opacity: 0; }
-    to   { opacity: 1; }
-}
-
-.wow.fx-scale-in {
-    animation-name: fxScaleIn;
-    animation-duration: .9s;
-    animation-fill-mode: both;
-    animation-timing-function: var(--motion-ease);
-}
-
-@keyframes fxScaleIn {
-    from { opacity: 0; transform: translate3d(0,18px,0) scale(.97); }
-    to   { opacity: 1; transform: translate3d(0,0,0) scale(1); }
-}
-
-.wow.fx-scale {
-    animation-name: fxScale;
-    animation-duration: .9s;
-    animation-fill-mode: both;
-    animation-timing-function: var(--motion-ease);
-}
-
-@keyframes fxScale {
-    from { opacity: 0; transform: scale(.95); }
-    to   { opacity: 1; transform: scale(1); }
-}
-
-.wow.fx-soft-reveal {
-    animation-name: fxSoftReveal;
-    animation-duration: var(--motion-duration-slow);
-    animation-fill-mode: both;
-    animation-timing-function: var(--motion-ease);
-}
-
-@keyframes fxSoftReveal {
-    from { opacity: 0; transform: translate3d(0,18px,0); filter: blur(4px); }
-    to   { opacity: 1; transform: translate3d(0,0,0); filter: blur(0); }
-}
-
-.wow.fx-image-reveal {
-    animation-name: fxImageReveal;
-    animation-duration: var(--motion-duration-slow);
-    animation-fill-mode: both;
-    animation-timing-function: var(--motion-ease);
-    overflow: hidden;
-}
-
-@keyframes fxImageReveal {
-    from { opacity: 0; transform: translate3d(0,20px,0) scale(.975); }
-    to   { opacity: 1; transform: translate3d(0,0,0) scale(1); }
-}
-
 .fx-render-safe {
     backface-visibility: hidden;
     -webkit-font-smoothing: antialiased;
 }
 
-@media (max-width:767px) {
-    .wow.fx-fade-left,
-    .wow.fx-fade-right,
-    .wow.fx-fade-down {
-        animation-name: fxFadeUp;
+:root {
+    --motion-ease: cubic-bezier(.22,1,.36,1);
+    --motion-duration: .85s;
+    --motion-duration-slow: 1s;
+    --tk-reveal-distance: 30px;
+}
+
+.wow,
+.wow.animated {
+    visibility: visible !important;
+}
+
+html.tk-motion [data-tk-reveal] {
+    opacity: 0;
+    will-change: opacity, transform;
+}
+
+html.tk-motion [data-tk-reveal="up"]    { transform: translate3d(0, var(--tk-reveal-distance), 0); }
+html.tk-motion [data-tk-reveal="down"]  { transform: translate3d(0, calc(var(--tk-reveal-distance) * -1), 0); }
+html.tk-motion [data-tk-reveal="left"]  { transform: translate3d(-34px, 0, 0); }
+html.tk-motion [data-tk-reveal="right"] { transform: translate3d(34px, 0, 0); }
+html.tk-motion [data-tk-reveal="scale"] { transform: translate3d(0, 18px, 0) scale(.97); }
+html.tk-motion [data-tk-reveal="soft"]  { transform: translate3d(0, 18px, 0); filter: blur(4px); }
+
+html.tk-motion [data-tk-reveal].is-in {
+    opacity: 1;
+    transform: none;
+    filter: none;
+    will-change: auto;
+    transition:
+        opacity var(--motion-duration) var(--motion-ease) var(--tk-reveal-delay, 0s),
+        transform var(--motion-duration) var(--motion-ease) var(--tk-reveal-delay, 0s),
+        filter var(--motion-duration) var(--motion-ease) var(--tk-reveal-delay, 0s);
+}
+
+@media (max-width: 767px) {
+    html.tk-motion [data-tk-reveal="left"],
+    html.tk-motion [data-tk-reveal="right"],
+    html.tk-motion [data-tk-reveal="down"] {
+        transform: translate3d(0, var(--tk-reveal-distance), 0);
     }
 }
 
-@media (prefers-reduced-motion:reduce) {
+@media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto !important; }
 
-    .wow,
-    .wow.fx-fade-up,
-    .wow.fx-fade-down,
-    .wow.fx-fade-left,
-    .wow.fx-fade-right,
-    .wow.fx-fade,
-    .wow.fx-scale-in,
-    .wow.fx-scale,
-    .wow.fx-soft-reveal,
-    .wow.fx-image-reveal {
-        visibility: visible !important;
+    html.tk-motion [data-tk-reveal] {
         opacity: 1 !important;
         transform: none !important;
         filter: none !important;
-        animation: none !important;
         transition: none !important;
     }
 }
@@ -4356,251 +4264,6 @@ html:not(.js-tk-ready) [data-tk-enhanced-only] {
     }
 }
 
-.wow {
-    visibility: visible !important;
-}
-
-.wow.animated.fx-fade-up {
-    animation-name: fxFadeUp;
-    animation-duration: var(--motion-duration, .85s);
-    animation-fill-mode: both;
-    animation-timing-function:
-        var(--motion-ease, cubic-bezier(.22,1,.36,1));
-}
-
-@keyframes fxFadeUp {
-
-    from {
-        opacity: 0;
-        transform: translate3d(0, 30px, 0);
-    }
-
-    to {
-        opacity: 1;
-        transform: translate3d(0, 0, 0);
-    }
-
-}
-
-.wow.animated.fx-fade-down {
-    animation-name: fxFadeDown;
-    animation-duration: var(--motion-duration, .85s);
-    animation-fill-mode: both;
-    animation-timing-function:
-        var(--motion-ease, cubic-bezier(.22,1,.36,1));
-}
-
-@keyframes fxFadeDown {
-
-    from {
-        opacity: 0;
-        transform: translate3d(0, -28px, 0);
-    }
-
-    to {
-        opacity: 1;
-        transform: translate3d(0, 0, 0);
-    }
-
-}
-
-.wow.animated.fx-fade-left {
-    animation-name: fxFadeLeft;
-    animation-duration: .9s;
-    animation-fill-mode: both;
-    animation-timing-function:
-        var(--motion-ease, cubic-bezier(.22,1,.36,1));
-}
-
-@keyframes fxFadeLeft {
-
-    from {
-        opacity: 0;
-        transform: translate3d(-34px, 0, 0);
-    }
-
-    to {
-        opacity: 1;
-        transform: translate3d(0, 0, 0);
-    }
-
-}
-
-.wow.animated.fx-fade-right {
-    animation-name: fxFadeRight;
-    animation-duration: .9s;
-    animation-fill-mode: both;
-    animation-timing-function:
-        var(--motion-ease, cubic-bezier(.22,1,.36,1));
-}
-
-@keyframes fxFadeRight {
-
-    from {
-        opacity: 0;
-        transform: translate3d(34px, 0, 0);
-    }
-
-    to {
-        opacity: 1;
-        transform: translate3d(0, 0, 0);
-    }
-
-}
-
-.wow.animated.fx-fade {
-    animation-name: fxFade;
-    animation-duration: .8s;
-    animation-fill-mode: both;
-    animation-timing-function:
-        var(--motion-ease, cubic-bezier(.22,1,.36,1));
-}
-
-@keyframes fxFade {
-
-    from {
-        opacity: 0;
-    }
-
-    to {
-        opacity: 1;
-    }
-
-}
-
-.wow.animated.fx-scale-in {
-    animation-name: fxScaleIn;
-    animation-duration: .9s;
-    animation-fill-mode: both;
-    animation-timing-function:
-        var(--motion-ease, cubic-bezier(.22,1,.36,1));
-}
-
-@keyframes fxScaleIn {
-
-    from {
-        opacity: 0;
-        transform:
-            translate3d(0, 18px, 0)
-            scale(.97);
-    }
-
-    to {
-        opacity: 1;
-        transform:
-            translate3d(0, 0, 0)
-            scale(1);
-    }
-
-}
-
-.wow.animated.fx-scale {
-    animation-name: fxScale;
-    animation-duration: .9s;
-    animation-fill-mode: both;
-    animation-timing-function:
-        var(--motion-ease, cubic-bezier(.22,1,.36,1));
-}
-
-@keyframes fxScale {
-
-    from {
-        opacity: 0;
-        transform: scale(.95);
-    }
-
-    to {
-        opacity: 1;
-        transform: scale(1);
-    }
-
-}
-
-.wow.animated.fx-soft-reveal {
-    animation-name: fxSoftReveal;
-    animation-duration:
-        var(--motion-duration-slow, 1s);
-
-    animation-fill-mode: both;
-
-    animation-timing-function:
-        var(--motion-ease, cubic-bezier(.22,1,.36,1));
-}
-
-@keyframes fxSoftReveal {
-
-    from {
-        opacity: 0;
-        transform:
-            translate3d(0, 18px, 0);
-
-        filter: blur(4px);
-    }
-
-    to {
-        opacity: 1;
-        transform:
-            translate3d(0, 0, 0);
-
-        filter: blur(0);
-    }
-
-}
-
-.wow.animated.fx-image-reveal {
-    animation-name: fxImageReveal;
-    animation-duration:
-        var(--motion-duration-slow, 1s);
-
-    animation-fill-mode: both;
-
-    animation-timing-function:
-        var(--motion-ease, cubic-bezier(.22,1,.36,1));
-}
-
-@keyframes fxImageReveal {
-
-    from {
-        opacity: 0;
-
-        transform:
-            translate3d(0, 20px, 0)
-            scale(.975);
-    }
-
-    to {
-        opacity: 1;
-
-        transform:
-            translate3d(0, 0, 0)
-            scale(1);
-    }
-
-}
-
-@media (max-width: 767px) {
-
-    .wow.animated.fx-fade-left,
-    .wow.animated.fx-fade-right,
-    .wow.animated.fx-fade-down {
-        animation-name: fxFadeUp;
-    }
-
-}
-
-@media (prefers-reduced-motion: reduce) {
-
-    .wow,
-    .wow.animated {
-        visibility: visible !important;
-        opacity: 1 !important;
-        transform: none !important;
-        filter: none !important;
-        animation: none !important;
-        transition: none !important;
-    }
-
-}
 
 .tk-header.is-scrolled,
 .tk-header.is-menu-open {
@@ -4690,4 +4353,58 @@ html:not(.js-tk-ready) [data-tk-enhanced-only] {
 }
 @media (prefers-reduced-motion: reduce) {
     .tk-service-faq__icon { transition: none; }
+}
+
+.tk-grid {
+    display: grid;
+    grid-template-columns: repeat(var(--tk-cols, 3), minmax(0, 1fr));
+    gap: var(--tk-grid-gap, clamp(16px, 1.8vw, 24px));
+    margin: 0;
+    padding: 0;
+    list-style: none;
+}
+
+.tk-grid--2 { --tk-cols: 2; }
+.tk-grid--3 { --tk-cols: 3; }
+.tk-grid--4 { --tk-cols: 4; }
+
+@media (max-width: 1099px) {
+    .tk-grid--4 { --tk-cols: 2; }
+}
+
+@media (max-width: 899px) {
+    .tk-grid--3 { --tk-cols: 2; }
+    .tk-grid--3 > :last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+@media (max-width: 599px) {
+    .tk-grid--2,
+    .tk-grid--3,
+    .tk-grid--4 { --tk-cols: 1; }
+    .tk-grid--3 > :last-child:nth-child(odd) { grid-column: auto; }
+}
+
+.tk-home-services__grid.tk-home-services__grid--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tk-home-services__grid.tk-home-services__grid--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+@media (max-width: 899px) {
+    .tk-home-services__grid.tk-home-services__grid--3 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .tk-home-services__grid--3 > .tk-home-services__item:last-child:nth-child(odd) { grid-column: 1 / -1; }
+}
+
+@media (max-width: 559px) {
+    .tk-home-services__grid.tk-home-services__grid--3,
+    .tk-home-services__grid.tk-home-services__grid--2 { grid-template-columns: 1fr; }
+    .tk-home-services__grid--3 > .tk-home-services__item:last-child:nth-child(odd) { grid-column: auto; }
+}
+
+.tk-home-how__list.tk-home-how__list--3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.tk-home-how__list.tk-home-how__list--2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+
+@media (max-width: 767px) {
+    .tk-home-how__list.tk-home-how__list--3 { grid-template-columns: 1fr; }
+}
+
+@media (max-width: 599px) {
+    .tk-home-how__list.tk-home-how__list--2 { grid-template-columns: 1fr; }
 }
