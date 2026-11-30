@@ -4408,3 +4408,182 @@ html:not(.js-tk-ready) [data-tk-enhanced-only] {
 @media (max-width: 599px) {
     .tk-home-how__list.tk-home-how__list--2 { grid-template-columns: 1fr; }
 }
+
+/* Count-aware layouts: 2-9 items arrange themselves. Add a --N modifier to force a fixed column count. */
+.tk-grid.tk-grid--auto:has(> :nth-child(2):last-child) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.tk-grid.tk-grid--auto:has(> :nth-child(2):last-child) > :nth-child(n+1) { grid-column: span 6; }
+.tk-grid.tk-grid--auto:has(> :nth-child(3):last-child) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.tk-grid.tk-grid--auto:has(> :nth-child(3):last-child) > :nth-child(n+1) { grid-column: span 4; }
+.tk-grid.tk-grid--auto:has(> :nth-child(4):last-child) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.tk-grid.tk-grid--auto:has(> :nth-child(4):last-child) > :nth-child(n+1) { grid-column: span 3; }
+.tk-grid.tk-grid--auto:has(> :nth-child(5):last-child) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.tk-grid.tk-grid--auto:has(> :nth-child(5):last-child) > :nth-child(n+1) { grid-column: span 4; }
+.tk-grid.tk-grid--auto:has(> :nth-child(5):last-child) > :nth-child(n+4) { grid-column: span 6; }
+.tk-grid.tk-grid--auto:has(> :nth-child(6):last-child) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.tk-grid.tk-grid--auto:has(> :nth-child(6):last-child) > :nth-child(n+1) { grid-column: span 4; }
+.tk-grid.tk-grid--auto:has(> :nth-child(7):last-child) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.tk-grid.tk-grid--auto:has(> :nth-child(7):last-child) > :nth-child(n+1) { grid-column: span 3; }
+.tk-grid.tk-grid--auto:has(> :nth-child(7):last-child) > :nth-child(n+5) { grid-column: span 4; }
+.tk-grid.tk-grid--auto:has(> :nth-child(8):last-child) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.tk-grid.tk-grid--auto:has(> :nth-child(8):last-child) > :nth-child(n+1) { grid-column: span 3; }
+.tk-grid.tk-grid--auto:has(> :nth-child(9):last-child) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.tk-grid.tk-grid--auto:has(> :nth-child(9):last-child) > :nth-child(n+1) { grid-column: span 4; }
+@media (max-width: 1099px) {
+    .tk-grid.tk-grid--auto:has(> :nth-child(2):last-child) > :nth-child(n+1) { grid-column: span 6; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(3):last-child) > :nth-child(n+1) { grid-column: span 4; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(4):last-child) > :nth-child(n+1) { grid-column: span 6; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(5):last-child) > :nth-child(n+1) { grid-column: span 4; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(5):last-child) > :nth-child(n+4) { grid-column: span 6; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(6):last-child) > :nth-child(n+1) { grid-column: span 4; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(7):last-child) > :nth-child(n+1) { grid-column: span 4; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(7):last-child) > :last-child { grid-column: span 12; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(8):last-child) > :nth-child(n+1) { grid-column: span 4; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(8):last-child) > :nth-child(n+7) { grid-column: span 6; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(9):last-child) > :nth-child(n+1) { grid-column: span 4; }
+}
+@media (max-width: 899px) {
+    .tk-grid.tk-grid--auto:has(> :nth-child(2):last-child) > :nth-child(n+1) { grid-column: span 6; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(3):last-child) > :nth-child(n+1) { grid-column: span 6; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(3):last-child) > :last-child { grid-column: span 12; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(4):last-child) > :nth-child(n+1) { grid-column: span 6; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(5):last-child) > :nth-child(n+1) { grid-column: span 6; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(5):last-child) > :last-child { grid-column: span 12; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(6):last-child) > :nth-child(n+1) { grid-column: span 6; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(7):last-child) > :nth-child(n+1) { grid-column: span 6; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(7):last-child) > :last-child { grid-column: span 12; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(8):last-child) > :nth-child(n+1) { grid-column: span 6; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(9):last-child) > :nth-child(n+1) { grid-column: span 6; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(9):last-child) > :last-child { grid-column: span 12; }
+}
+@media (max-width: 599px) {
+    .tk-grid.tk-grid--auto:has(> :nth-child(2):last-child) { grid-template-columns: 1fr; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(2):last-child) > :nth-child(n+1), .tk-grid.tk-grid--auto:has(> :nth-child(2):last-child) > :last-child { grid-column: auto; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(3):last-child) { grid-template-columns: 1fr; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(3):last-child) > :nth-child(n+1), .tk-grid.tk-grid--auto:has(> :nth-child(3):last-child) > :last-child { grid-column: auto; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(4):last-child) { grid-template-columns: 1fr; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(4):last-child) > :nth-child(n+1), .tk-grid.tk-grid--auto:has(> :nth-child(4):last-child) > :last-child { grid-column: auto; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(5):last-child) { grid-template-columns: 1fr; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(5):last-child) > :nth-child(n+1), .tk-grid.tk-grid--auto:has(> :nth-child(5):last-child) > :last-child { grid-column: auto; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(6):last-child) { grid-template-columns: 1fr; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(6):last-child) > :nth-child(n+1), .tk-grid.tk-grid--auto:has(> :nth-child(6):last-child) > :last-child { grid-column: auto; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(7):last-child) { grid-template-columns: 1fr; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(7):last-child) > :nth-child(n+1), .tk-grid.tk-grid--auto:has(> :nth-child(7):last-child) > :last-child { grid-column: auto; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(8):last-child) { grid-template-columns: 1fr; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(8):last-child) > :nth-child(n+1), .tk-grid.tk-grid--auto:has(> :nth-child(8):last-child) > :last-child { grid-column: auto; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(9):last-child) { grid-template-columns: 1fr; }
+    .tk-grid.tk-grid--auto:has(> :nth-child(9):last-child) > :nth-child(n+1), .tk-grid.tk-grid--auto:has(> :nth-child(9):last-child) > :last-child { grid-column: auto; }
+}
+.tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(2):last-child) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(2):last-child) > :nth-child(n+1) { grid-column: span 6; }
+.tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(3):last-child) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(3):last-child) > :nth-child(n+1) { grid-column: span 4; }
+.tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(5):last-child) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(5):last-child) > :nth-child(n+1) { grid-column: span 4; }
+.tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(5):last-child) > :nth-child(n+4) { grid-column: span 6; }
+.tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(6):last-child) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(6):last-child) > :nth-child(n+1) { grid-column: span 4; }
+.tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(7):last-child) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(7):last-child) > :nth-child(n+1) { grid-column: span 3; }
+.tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(7):last-child) > :nth-child(n+5) { grid-column: span 4; }
+.tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(8):last-child) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(8):last-child) > :nth-child(n+1) { grid-column: span 3; }
+.tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(9):last-child) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(9):last-child) > :nth-child(n+1) { grid-column: span 4; }
+@media (max-width: 1279px) {
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(2):last-child) > :nth-child(n+1) { grid-column: span 6; }
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(3):last-child) > :nth-child(n+1) { grid-column: span 4; }
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(5):last-child) > :nth-child(n+1) { grid-column: span 4; }
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(5):last-child) > :nth-child(n+4) { grid-column: span 6; }
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(6):last-child) > :nth-child(n+1) { grid-column: span 4; }
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(7):last-child) > :nth-child(n+1) { grid-column: span 4; }
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(7):last-child) > :last-child { grid-column: span 12; }
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(8):last-child) > :nth-child(n+1) { grid-column: span 4; }
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(8):last-child) > :nth-child(n+7) { grid-column: span 6; }
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(9):last-child) > :nth-child(n+1) { grid-column: span 4; }
+}
+@media (max-width: 899px) {
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(2):last-child) > :nth-child(n+1) { grid-column: span 6; }
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(3):last-child) > :nth-child(n+1) { grid-column: span 6; }
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(3):last-child) > :last-child { grid-column: span 12; }
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(5):last-child) > :nth-child(n+1) { grid-column: span 6; }
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(5):last-child) > :last-child { grid-column: span 12; }
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(6):last-child) > :nth-child(n+1) { grid-column: span 6; }
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(7):last-child) > :nth-child(n+1) { grid-column: span 6; }
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(7):last-child) > :last-child { grid-column: span 12; }
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(8):last-child) > :nth-child(n+1) { grid-column: span 6; }
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(9):last-child) > :nth-child(n+1) { grid-column: span 6; }
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(9):last-child) > :last-child { grid-column: span 12; }
+}
+@media (max-width: 559px) {
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(2):last-child) { grid-template-columns: 1fr; }
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(2):last-child) > :nth-child(n+1), .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(2):last-child) > :last-child { grid-column: auto; }
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(3):last-child) { grid-template-columns: 1fr; }
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(3):last-child) > :nth-child(n+1), .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(3):last-child) > :last-child { grid-column: auto; }
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(5):last-child) { grid-template-columns: 1fr; }
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(5):last-child) > :nth-child(n+1), .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(5):last-child) > :last-child { grid-column: auto; }
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(6):last-child) { grid-template-columns: 1fr; }
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(6):last-child) > :nth-child(n+1), .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(6):last-child) > :last-child { grid-column: auto; }
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(7):last-child) { grid-template-columns: 1fr; }
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(7):last-child) > :nth-child(n+1), .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(7):last-child) > :last-child { grid-column: auto; }
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(8):last-child) { grid-template-columns: 1fr; }
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(8):last-child) > :nth-child(n+1), .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(8):last-child) > :last-child { grid-column: auto; }
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(9):last-child) { grid-template-columns: 1fr; }
+    .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(9):last-child) > :nth-child(n+1), .tk-home-services__grid.tk-home-services__grid:not([class*="--"]):has(> :nth-child(9):last-child) > :last-child { grid-column: auto; }
+}
+.tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(2):last-child) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(2):last-child) > :nth-child(n+1) { grid-column: span 6; }
+.tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(3):last-child) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(3):last-child) > :nth-child(n+1) { grid-column: span 4; }
+.tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(5):last-child) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(5):last-child) > :nth-child(n+1) { grid-column: span 4; }
+.tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(5):last-child) > :nth-child(n+4) { grid-column: span 6; }
+.tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(6):last-child) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(6):last-child) > :nth-child(n+1) { grid-column: span 4; }
+.tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(7):last-child) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(7):last-child) > :nth-child(n+1) { grid-column: span 3; }
+.tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(7):last-child) > :nth-child(n+5) { grid-column: span 4; }
+.tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(8):last-child) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(8):last-child) > :nth-child(n+1) { grid-column: span 3; }
+.tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(9):last-child) { grid-template-columns: repeat(12, minmax(0, 1fr)); }
+.tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(9):last-child) > :nth-child(n+1) { grid-column: span 4; }
+@media (max-width: 1199px) {
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(2):last-child) > :nth-child(n+1) { grid-column: span 6; }
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(3):last-child) > :nth-child(n+1) { grid-column: span 4; }
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(5):last-child) > :nth-child(n+1) { grid-column: span 4; }
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(5):last-child) > :nth-child(n+4) { grid-column: span 6; }
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(6):last-child) > :nth-child(n+1) { grid-column: span 4; }
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(7):last-child) > :nth-child(n+1) { grid-column: span 4; }
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(7):last-child) > :last-child { grid-column: span 12; }
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(8):last-child) > :nth-child(n+1) { grid-column: span 4; }
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(8):last-child) > :nth-child(n+7) { grid-column: span 6; }
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(9):last-child) > :nth-child(n+1) { grid-column: span 4; }
+}
+@media (max-width: 1023px) {
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(2):last-child) > :nth-child(n+1) { grid-column: span 6; }
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(3):last-child) > :nth-child(n+1) { grid-column: span 6; }
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(3):last-child) > :last-child { grid-column: span 12; }
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(5):last-child) > :nth-child(n+1) { grid-column: span 6; }
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(5):last-child) > :last-child { grid-column: span 12; }
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(6):last-child) > :nth-child(n+1) { grid-column: span 6; }
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(7):last-child) > :nth-child(n+1) { grid-column: span 6; }
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(7):last-child) > :last-child { grid-column: span 12; }
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(8):last-child) > :nth-child(n+1) { grid-column: span 6; }
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(9):last-child) > :nth-child(n+1) { grid-column: span 6; }
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(9):last-child) > :last-child { grid-column: span 12; }
+}
+@media (max-width: 599px) {
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(2):last-child) { grid-template-columns: 1fr; }
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(2):last-child) > :nth-child(n+1), .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(2):last-child) > :last-child { grid-column: auto; }
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(3):last-child) { grid-template-columns: 1fr; }
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(3):last-child) > :nth-child(n+1), .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(3):last-child) > :last-child { grid-column: auto; }
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(5):last-child) { grid-template-columns: 1fr; }
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(5):last-child) > :nth-child(n+1), .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(5):last-child) > :last-child { grid-column: auto; }
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(6):last-child) { grid-template-columns: 1fr; }
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(6):last-child) > :nth-child(n+1), .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(6):last-child) > :last-child { grid-column: auto; }
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(7):last-child) { grid-template-columns: 1fr; }
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(7):last-child) > :nth-child(n+1), .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(7):last-child) > :last-child { grid-column: auto; }
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(8):last-child) { grid-template-columns: 1fr; }
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(8):last-child) > :nth-child(n+1), .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(8):last-child) > :last-child { grid-column: auto; }
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(9):last-child) { grid-template-columns: 1fr; }
+    .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(9):last-child) > :nth-child(n+1), .tk-home-how__list.tk-home-how__list:not([class*="--"]):has(> :nth-child(9):last-child) > :last-child { grid-column: auto; }
+}

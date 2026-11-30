@@ -32,6 +32,8 @@ Add the script once, in the footer tracking code, after the page content: `<scri
 
 ## Column options (0.2.0)
 
+Nothing to add for most sites: put 2 to 9 items in the services grid or the how-it-works list and the layout adapts (5 = 3+2, 6 = 3+3, 7 = 4+3). For a generic block use `tk-grid tk-grid--auto`. To force a fixed number of columns instead:
+
 Add a modifier to the existing list: `tk-home-services__grid tk-home-services__grid--3` for three cards, `--2` for two. Same for `tk-home-how__list--3` / `--2`.
 
 ## Versions

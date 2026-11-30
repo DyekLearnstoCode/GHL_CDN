@@ -3,6 +3,7 @@
 ## 0.2.0 (unreleased, branch `tradekit-0.2.0`)
 - Animations: hero fades in, other sections fade in up on scroll. New optional script `tradekit-motion.js` (2.9 KB min). Content stays visible without the script, with reduced motion, and in the GHL builder preview. The old WOW.js `fx-*` CSS and keyframes are replaced.
 - Optional per-element control: `data-tk-reveal="fade|up|down|left|right|scale|soft"`, `data-tk-delay`, `data-tk-stagger`; `window.TKMotion.refresh()` after route changes.
+- Count-aware layouts: services cards, how-it-works steps and `tk-grid tk-grid--auto` arrange themselves for 2 to 9 items (e.g. 5 = 3+2, 6 = 3+3, 7 = 4+3, 8 = 4+4) at desktop, mid, tablet and mobile widths, using `:has()`. The 4-item default is unchanged. Adds about 20 KB to the minified file.
 - Layout options (original design, new column choices): `.tk-home-services__grid--3` / `--2`, `.tk-home-how__list--3` / `--2`, and generic `.tk-grid--2/--3/--4`.
 - New tokens: `--tk-border-light`, `--fs-body-sm`.
 
