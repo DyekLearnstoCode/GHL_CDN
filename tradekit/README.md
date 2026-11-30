@@ -1,15 +1,16 @@
 # TradeKit
 
-Shared CSS for GoHighLevel trade-business websites (`tk-` prefix). One file, pinned by commit hash or tag.
+Shared CSS for GoHighLevel trade-business websites (`tk-` prefix). One file, pinned by commit hash or tag. `tradekit.min.css` is committed pre-minified, so the CDN serves the file as is and does not have to build it on the first request.
 
 ## Use on a site
 
-1. GHL: Settings > Tracking & scripts > Head tracking code. Add the stylesheet link, then the client's colour overrides **after** it:
+1. GHL: Settings > Tracking & scripts > Head tracking code. Add the preconnect and stylesheet links first, then the client's colour overrides **after** them (use `:root:root` so the order never matters):
 
 ```html
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/DyekLearnstoCode/GHL_CDN@6d66992/tradekit/tradekit.min.css">
+<link rel="preconnect" href="https://cdn.jsdelivr.net">
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/DyekLearnstoCode/GHL_CDN@COMMIT/tradekit/tradekit.min.css" fetchpriority="high">
 <style>
-:root {
+:root:root {
     --tk-accent: #______;
     --tk-accent-hover: #______;
     --tk-accent-deep: #______;
@@ -27,7 +28,7 @@ Shared CSS for GoHighLevel trade-business websites (`tk-` prefix). One file, pin
 
 ## Versions
 
-Always pin a version in the URL: a commit hash (`@6d66992` is 0.1.2) or, once created, a git tag such as `tradekit-v0.1.2`. `@main` is cached for up to 12 hours and will change under live sites. To update a site, change the pinned value in its head link. See `CHANGELOG.md`.
+Always pin a version in the URL: a commit hash (`@6d66992` is 0.1.2; replace `COMMIT` above with the hash of the release you want, see `CHANGELOG.md`) or, once created, a git tag such as `tradekit-v0.1.2`. `@main` is cached for up to 12 hours and will change under live sites. To update a site, change the pinned value in its head link. See `CHANGELOG.md`.
 
 ## Rules
 

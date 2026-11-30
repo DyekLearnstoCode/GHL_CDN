@@ -1,5 +1,10 @@
 # TradeKit changelog
 
+## 0.1.4 (delivery only, no style change)
+- `tradekit.min.css` is now committed pre-minified (62 KB, was built by the CDN on first request at 65 KB).
+- Head snippet adds `preconnect` to the CDN and `fetchpriority="high"` on the stylesheet.
+- Rules and class names are identical to 0.1.2 (checked: same custom properties, classes, keyframes).
+
 ## 0.1.2
 - `.tk-service-process__number` border uses `color-mix()` on `--tk-accent-on-dark` instead of a typed-in tint.
 - Published as neutral slate defaults; clients override the `--tk-accent*` tokens.
