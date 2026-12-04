@@ -1,5 +1,22 @@
 # TradeKit changelog
 
+## 0.2.2 (unreleased, branch `tradekit-0.2.2`)
+- Typography scale applied to every page: H1 42 to 72 px, H2 36 to 64 px, H3 18 to 22 px, H4 16 to 18 px, lead 18 px, body 16 px, small 14 px, caption 12 px, buttons 13 px. Space Grotesk headings, Inter body. Same sizes on Home, About, Contact, Area, Service and Our Work.
+- Every page hero matches the home hero: the slanted bottom edge is removed and the hero content is vertically centred.
+- Mobile rhythm tightened: section padding 56 px on phones, so pages scroll less.
+- Every section has equal top and bottom padding. The reviews band is separated from the section above it with its own background and borders.
+- FAQ redesign (all pages that use `tk-home-faq`): question list beside an intro column, with a help bar underneath. No empty space on the right.
+- Trust rail shows icons instead of index numbers (needs the new `02-trust-rail.html`).
+- Services rows, Area and Service pages: card styling for benefits, scope and service rows. About: hero buttons, `tk-about-process` timeline, values cards.
+- Home "View Areas" jump button is hidden by CSS.
+- Known limit: section files still carry duplicate inline CSS that loads after this file, so the 0.2.2 rules use `body ` prefixes and `!important`. Remove the redundant inline CSS from the section files in a later version.
+- Existing sites keep working on their pinned hash. Opt in by changing the pin.
+
+## 0.2.1 (unreleased, branch `tradekit-0.2.1`)
+- Why section cards option: add `tk-home-why--cards` to the section and the six rows become cards in a full-width grid. 2 to 9 cards arrange themselves exactly like `tk-grid--auto` (5 = 3+2, 6 = 3+3, 7 = 4+3, 8 = 4+4), 2 columns on tablet, 1 on phones. Rows stay the default and are unchanged.
+- Areas block count-aware: the region columns arrange themselves for 1, 2, 4, 5 and 6 regions (1 = towns in columns, 2 = two columns, 4 = four columns then 2x2, 5 and 6 = three columns then two). 3 regions is the original layout and is unchanged. More than 6 regions: group the towns into fewer regions.
+- Nothing existing changes without the new class or a region count other than 3. Checked: computed boxes identical to 0.2.0 for the default Why rows (3 and 6 items) and 3 regions (3 and 7 towns) at 1440, 1100, 800 and 390 px.
+
 ## 0.2.0 (unreleased, branch `tradekit-0.2.0`)
 - Animations: hero fades in, other sections fade in up on scroll. New optional script `tradekit-motion.js` (2.9 KB min). Content stays visible without the script, with reduced motion, and in the GHL builder preview. The old WOW.js `fx-*` CSS and keyframes are replaced.
 - Optional per-element control: `data-tk-reveal="fade|up|down|left|right|scale|soft"`, `data-tk-delay`, `data-tk-stagger`; `window.TKMotion.refresh()` after route changes.
