@@ -10282,7 +10282,7 @@ a.tk-area-map__area { text-decoration: none; transition: border-color .24s ease,
 }
 @media (max-width:479px){
 .tk-about-hero__title{font-size:clamp(2.1rem,11vw,2.8rem)}
-.tk-about-values__title,.tk-about-vision__heading,.tk-about-values__icon{width:40px;height:40px}
+.tk-about-values__icon{width:40px;height:40px}
 .tk-about-vision__media{min-height:300px}
 .tk-about-vision__record{width:100%;margin-top:-36px}
 .tk-about__btn{width:100%}

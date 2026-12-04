@@ -6,7 +6,7 @@
 - Header areas menu adapts to 1 to 6 area groups (home areas and footer already did).
 - Home services grid: 4 services show as 2 x 2 between 900 and 1279 px (was 3 + 1). Other counts and widths unchanged.
 - Chip arrow on area pages fixed (was a corrupted character).
-- Known, not fixed yet: About page headings and icon are 40 px wide at 479 px and below, and its section padding is overridden at mobile. To be confirmed on a phone.
+- About page: the two big headings (values and areas) were squeezed to 40 px wide at 479 px and below. Fixed; they now take the full width like on larger phones. The values icon size is unchanged (its later rule already wins).
 - Existing sites keep working on their pinned hash.
 
 ## 0.2.2 (unreleased, branch `tradekit-0.2.2`)
