@@ -1,5 +1,13 @@
 # TradeKit changelog
 
+## 0.3.0 (unreleased, draft)
+- Section and page CSS now lives in this file only. The section files are markup and scripts only, with no inline style blocks. Checked: computed styles and boxes identical to 0.2.2 for every home section and the Service, Area, Our Work, About and Contact pages at 1440, 1100 and 390 px.
+- Home "View Areas" jump button removed (markup, CSS and the 0.2.2 hide rule).
+- Header areas menu adapts to 1 to 6 area groups (home areas and footer already did).
+- Chip arrow on area pages fixed (was a corrupted character).
+- Known, not fixed yet: About page headings and icon are 40 px wide at 479 px and below, and its section padding is overridden at mobile. To be confirmed on a phone.
+- Existing sites keep working on their pinned hash.
+
 ## 0.2.2 (unreleased, branch `tradekit-0.2.2`)
 - Typography scale applied to every page: H1 42 to 72 px, H2 36 to 64 px, H3 18 to 22 px, H4 16 to 18 px, lead 18 px, body 16 px, small 14 px, caption 12 px, buttons 13 px. Space Grotesk headings, Inter body. Same sizes on Home, About, Contact, Area, Service and Our Work.
 - Every page hero matches the home hero: the slanted bottom edge is removed and the hero content is vertically centred.
