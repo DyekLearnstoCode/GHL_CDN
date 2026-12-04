@@ -4,6 +4,7 @@
 - Section and page CSS now lives in this file only. The section files are markup and scripts only, with no inline style blocks. Checked: computed styles and boxes identical to 0.2.2 for every home section and the Service, Area, Our Work, About and Contact pages at 1440, 1100 and 390 px.
 - Home "View Areas" jump button removed (markup, CSS and the 0.2.2 hide rule).
 - Header areas menu adapts to 1 to 6 area groups (home areas and footer already did).
+- Home services grid: 4 services show as 2 x 2 between 900 and 1279 px (was 3 + 1). Other counts and widths unchanged.
 - Chip arrow on area pages fixed (was a corrupted character).
 - Known, not fixed yet: About page headings and icon are 40 px wide at 479 px and below, and its section padding is overridden at mobile. To be confirmed on a phone.
 - Existing sites keep working on their pinned hash.
