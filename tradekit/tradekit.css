@@ -1424,9 +1424,7 @@
 
 .tk-reviews-secondary[hidden] { display: none; }
 
-.tk-reviews-widget { display: none; }
-
-.tk-reviews-widget.is-filled {
+.tk-reviews-widget {
     display: block;
     margin-top: clamp(24px, 3vw, 38px);
 }
