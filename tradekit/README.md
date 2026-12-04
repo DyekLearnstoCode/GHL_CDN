@@ -1,46 +1,41 @@
-# TradeKit
+# TradeKit changelog
 
-Shared CSS for GoHighLevel trade-business websites (`tk-` prefix). One file, pinned by commit hash or tag. `tradekit.min.css` is committed pre-minified, so the CDN serves the file as is and does not have to build it on the first request.
+## 0.2.2 (unreleased, branch `tradekit-0.2.2`)
+- Typography scale applied to every page: H1 42 to 72 px, H2 36 to 64 px, H3 18 to 22 px, H4 16 to 18 px, lead 18 px, body 16 px, small 14 px, caption 12 px, buttons 13 px. Space Grotesk headings, Inter body. Same sizes on Home, About, Contact, Area, Service and Our Work.
+- Every page hero matches the home hero: the slanted bottom edge is removed and the hero content is vertically centred.
+- Mobile rhythm tightened: section padding 56 px on phones, so pages scroll less.
+- Every section has equal top and bottom padding. The reviews band is separated from the section above it with its own background and borders.
+- FAQ redesign (all pages that use `tk-home-faq`): question list beside an intro column, with a help bar underneath. No empty space on the right.
+- Trust rail shows icons instead of index numbers (needs the new `02-trust-rail.html`).
+- Services rows, Area and Service pages: card styling for benefits, scope and service rows. About: hero buttons, `tk-about-process` timeline, values cards.
+- Home "View Areas" jump button is hidden by CSS.
+- Known limit: section files still carry duplicate inline CSS that loads after this file, so the 0.2.2 rules use `body ` prefixes and `!important`. Remove the redundant inline CSS from the section files in a later version.
+- Existing sites keep working on their pinned hash. Opt in by changing the pin.
 
-## Use on a site
+## 0.2.1 (unreleased, branch `tradekit-0.2.1`)
+- Why section cards option: add `tk-home-why--cards` to the section and the six rows become cards in a full-width grid. 2 to 9 cards arrange themselves exactly like `tk-grid--auto` (5 = 3+2, 6 = 3+3, 7 = 4+3, 8 = 4+4), 2 columns on tablet, 1 on phones. Rows stay the default and are unchanged.
+- Areas block count-aware: the region columns arrange themselves for 1, 2, 4, 5 and 6 regions (1 = towns in columns, 2 = two columns, 4 = four columns then 2x2, 5 and 6 = three columns then two). 3 regions is the original layout and is unchanged. More than 6 regions: group the towns into fewer regions.
+- Nothing existing changes without the new class or a region count other than 3. Checked: computed boxes identical to 0.2.0 for the default Why rows (3 and 6 items) and 3 regions (3 and 7 towns) at 1440, 1100, 800 and 390 px.
 
-1. GHL: Settings > Tracking & scripts > Head tracking code. Add the preconnect and stylesheet links first, then the client's colour overrides **after** them (use `:root:root` so the order never matters):
+## 0.2.0 (unreleased, branch `tradekit-0.2.0`)
+- Animations: hero fades in, other sections fade in up on scroll. New optional script `tradekit-motion.js` (2.9 KB min). Content stays visible without the script, with reduced motion, and in the GHL builder preview. The old WOW.js `fx-*` CSS and keyframes are replaced.
+- Optional per-element control: `data-tk-reveal="fade|up|down|left|right|scale|soft"`, `data-tk-delay`, `data-tk-stagger`; `window.TKMotion.refresh()` after route changes.
+- Count-aware layouts: services cards, how-it-works steps and `tk-grid tk-grid--auto` arrange themselves for 2 to 9 items (e.g. 5 = 3+2, 6 = 3+3, 7 = 4+3, 8 = 4+4) at desktop, mid, tablet and mobile widths, using `:has()`. The 4-item default is unchanged. Adds about 20 KB to the minified file.
+- Layout options (original design, new column choices): `.tk-home-services__grid--3` / `--2`, `.tk-home-how__list--3` / `--2`, and generic `.tk-grid--2/--3/--4`.
+- Shared page rules lifted from the About, Contact, Service and Area pages (FAQ block and shared eyebrow, hero and icon rules). Page files shrink by 1.4 to 6.5 KB each. Computed styles were identical before and after at 1440, 1100, 800 and 390 px. Page-scoped overrides (`.tk-service-page`, `.tk-area-page`) were left in the page files on purpose because they depend on order.
+- New tokens: `--tk-border-light`, `--fs-body-sm`.
 
-```html
-<link rel="preconnect" href="https://cdn.jsdelivr.net">
-<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/DyekLearnstoCode/GHL_CDN@COMMIT/tradekit/tradekit.min.css" fetchpriority="high">
-<style>
-:root:root {
-    --tk-accent: #______;
-    --tk-accent-hover: #______;
-    --tk-accent-deep: #______;
-    --tk-accent-on-dark: #______;
-    --tk-accent-ink: #______;
-    --tk-accent-text: #______;
-    --tk-on-accent: #FFFFFF;
-}
-</style>
-```
+## 0.1.4 (delivery only, no style change)
+- `tradekit.min.css` is now committed pre-minified (62 KB, was built by the CDN on first request at 65 KB).
+- Head snippet adds `preconnect` to the CDN and `fetchpriority="high"` on the stylesheet.
+- Rules and class names are identical to 0.1.2 (checked: same custom properties, classes, keyframes).
 
-2. The defaults in `tradekit.css` are neutral slate. If a site looks slate, the overrides are missing.
-3. On light backgrounds `--tk-accent-text` defaults to the accent. If the accent is too light for small text, set it to the `-ink` colour. Dark sections switch to `--tk-accent-on-dark` automatically.
-4. Check contrast: white on accent and on hover at least 4.5, accent text on warm white at least 4.5.
+## 0.1.2
+- `.tk-service-process__number` border uses `color-mix()` on `--tk-accent-on-dark` instead of a typed-in tint.
+- Published as neutral slate defaults; clients override the `--tk-accent*` tokens.
 
-## Animations (0.2.0)
+## 0.1.1
+- Closable FAQ (`<details>`), areas intro paragraph, benefit register layouts (`--two`, `--three-two`).
 
-Add the script once, in the footer tracking code, after the page content: `<script src="https://cdn.jsdelivr.net/gh/DyekLearnstoCode/GHL_CDN@COMMIT/tradekit/tradekit-motion.min.js" defer></script>`. Hero content fades in on load; every other `<section>` fades up as it scrolls into view; items marked `wow` are staggered individually. Without the script nothing is hidden.
-
-## Column options (0.2.0)
-
-Nothing to add for most sites: put 2 to 9 items in the services grid or the how-it-works list and the layout adapts (5 = 3+2, 6 = 3+3, 7 = 4+3). For a generic block use `tk-grid tk-grid--auto`. To force a fixed number of columns instead:
-
-Add a modifier to the existing list: `tk-home-services__grid tk-home-services__grid--3` for three cards, `--2` for two. Same for `tk-home-how__list--3` / `--2`.
-
-## Versions
-
-Always pin a version in the URL: a commit hash (`@6d66992` is 0.1.2; replace `COMMIT` above with the hash of the release you want, see `CHANGELOG.md`) or, once created, a git tag such as `tradekit-v0.1.2`. `@main` is cached for up to 12 hours and will change under live sites. To update a site, change the pinned value in its head link. See `CHANGELOG.md`.
-
-## Rules
-
-- Never put client names, phone numbers, addresses or client colours in this file.
-- Do not find-and-replace a brand name inside code identifiers.
+## 0.1.0
+- Renamed `rh-` to `tk-`, brand accent moved to tokens, white text on accent fills, accent text switches on dark sections, every hero fills the screen.
